@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="https://www.youtube.com/game_api/v1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rift Rush</title>
+<link rel="modulepreload" href="./main.js">
+<link rel="modulepreload" href="./three.module.min.js">
+<link rel="modulepreload" href="./three.core.min.js">
+<link rel="preload" href="./sky.webp" as="image">
+<style>
+body{margin:0}#launch{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#142e5b;color:white;gap:16px;font:900 22px Barlow,sans-serif}
+#launch img{width:min(52vw,42vh,360px)}
+#launch span{font-style:italic}
+#launch i{width:76%;height:7px;border-radius:6px;background:linear-gradient(90deg,#38efed,#ffe247)}
+#mapButton{bottom:var(--gap)!important}#top{top:max(var(--gap),env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<main id="game"><div id="launch" role="status"><img src="./logo.svg" alt="Rift Rush"><span>Loading game…</span><i></i></div></main>
+<script>(()=>{var F=[["Sunset",0,0],["Nebula",50,229],["Lagoon",30,146],["Petal",60,315],["Glacier",80,195],["Solar",120,23],["Phantom",90,194],["Inferno",100,-19]].map(([e,s,n])=>({name:e,price:s,hue:n})),J=[{name:"Pulse",price:0,tone:2751231,rate:.285,damage:21,count:1,life:1,desc:"Balanced crystal bolts"},{name:"Prism",price:60,tone:16673002,rate:.54,damage:17,count:3,life:.58,desc:"Three bolts in a fan"},{name:"Volt",price:100,tone:16768034,rate:.145,damage:11,count:1,life:.78,desc:"Rapid electric pulses"},{name:"Comet",price:150,tone:16734499,rate:.74,damage:52,count:1,life:1.19,desc:"Heavy star orbs"}],j={skin:F,gun:J};function P(e){let s={points:Number.isSafeInteger(e.points)?Math.max(0,e.points):Math.max(0,(e.kills||0)*10),owned:{skin:[0],gun:[0]}};for(let n of["skin","gun"]){let o=s.owned[n],r=e.owned?.[n]||[e[n]];for(let t of r)Number.isInteger(t)&&j[n][t]&&!o.includes(t)&&o.push(t);s[n]=o.includes(e[n])?e[n]:0}return s}function N(e={},s=!1){let n={name:"Player",named:!1,map:0,skin:0,gun:0,sound:!0,detail:1,difficulty:1,sensitivity:1,shake:!0,wins:0,kills:0,matches:0,best:0,xp:0};(!e||typeof e!="object"||Array.isArray(e))&&(e={});for(let t of["map","detail","difficulty"])[0,1,2].includes(e[t])&&(n[t]=e[t]);for(let t of["wins","kills","matches","best","xp"])Number.isSafeInteger(e[t])&&e[t]>=0&&(n[t]=e[t]);for(let t of["sound","shake"])typeof e[t]=="boolean"&&(n[t]=e[t]);Number.isFinite(e.sensitivity)&&(n.sensitivity=Math.max(.4,Math.min(2,e.sensitivity)));let o={};for(let t of["skin","gun"])Array.isArray(e.owned?.[t])&&(o[t]=e.owned[t]);if(Object.assign(n,P({kills:n.kills,points:e.points,owned:o,skin:e.skin,gun:e.gun})),s)return n.named=!0,n;let r=typeof e.name=="string"?e.name.trim():"";return/^[a-zA-Z0-9_ -]{1,14}$/.test(r)&&(e.named===!0||e.named===void 0&&r!=="Player")&&(n.name=r,n.named=!0),n}function C(e){let{map:s,skin:n,gun:o,sound:r,detail:t,difficulty:u,sensitivity:d,shake:m,wins:p,kills:l,matches:f,best:c,xp:g,points:y,owned:h}=e;return{version:1,map:s,skin:n,gun:o,sound:r,detail:t,difficulty:u,sensitivity:d,shake:m,wins:p,kills:l,matches:f,best:c,xp:g,points:y,owned:h}}function I(e){let s=e?.IN_PLAYABLES_ENV?e:null,n=()=>{try{s?.health?.logWarning()}catch{}},o=()=>{try{s?.health?.logError()}catch{}},r=!1,t=!0,u=!1,d=!1,m=!1,p=0,l=null,f=!1,c=!1,g=!1,y=()=>{},h=()=>{},b=()=>{},x=()=>{},v=[],S=N({},!0),A=()=>r?new Promise(i=>v.push(i)):Promise.resolve();async function w(){if(!(!s||!u||f||!l)){for(f=!0;l;){let i=l;l=null;try{if(await s.game.saveData(i),c=!1,!r){x(!0);let a=JSON.parse(i).best;if(a>p&&s.engagement?.sendScore)try{await s.engagement.sendScore({value:a}),p=a}catch{n()}}}catch{c=!0,r||(n(),x(!1))}if(r)break}f=!1}}function k(){if(!(!s||!u))return l=JSON.stringify(C(S)),w()}function B(){r||(r=!0,y(),u&&k())}function E(){if(r){r=!1,h();for(let i of v.splice(0))i();(c||l)&&k()}}async function M(){if(s){d||(d=!0,s.game.firstFrameReady(),t=!!s.system.isAudioEnabled(),s.system.onAudioEnabledChange(i=>{t=!!i,b(t)}),s.system.onPause(B),s.system.onResume(E));try{let i=await s.game.loadData(),a=i?JSON.parse(i):{};if(!a||Array.isArray(a)||typeof a!="object"||a.version>1)throw Error("Unsupported save");Object.assign(S,N(a,!0)),u=!0}catch{n(),u=!1}await A()}}function O(){g||r||(g=!0,s?.game.gameReady(),m=!0)}return{settings:S,load:M,save:k,playable:O,whenActive:A,error:o,warn:n,bind(i){y=i.pause,h=i.resume,b=i.audio,x=i.sync,b(t)},get enabled(){return t},get suspended(){return r},get connected(){return!!s},get writable(){return u},get ready(){return m}}}var R=I(window.ytgame);window.riftStartup={bridge:R,initial:R.load()};})();
+</script>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.js"></script>
+</body>
+</html>

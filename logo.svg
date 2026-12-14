@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-4 -15 576 380">
+ <defs>
+  <linearGradient id="ice" x1="0" y1="0" x2=".12" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#fff"/><stop offset=".59" stop-color="#e2f7ff"/><stop offset="1" stop-color="#abdafa"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2=".03" y2="1"><stop stop-color="#fff584"/><stop offset=".15" stop-color="#ffe536"/><stop offset=".56" stop-color="#ffcb14"/><stop offset=".57" stop-color="#ffb305"/><stop offset="1" stop-color="#ff7911"/></linearGradient>
+  <path id="r" fill-rule="evenodd" d="M0 0H74Q108 0 108 32V50Q108 75 84 81L117 132H66L40 84V132H0ZM40 30V58H57Q68 58 68 49V39Q68 30 57 30Z"/>
+  <g id="rift">
+   <use xlink:href="#r" x="59"/>
+   <path d="M178 0H221V132H178ZM233 0H332L329 35H275V54H320L316 87H275V132H233ZM340 0H457L450 37H414V132H372V37H336Z"/>
+  </g>
+  <g id="rush" transform="translate(8 145)">
+   <use xlink:href="#r"/>
+   <path d="M115 0H156V88Q156 100 171 100Q186 100 186 88V0H227V92Q227 135 171 135Q115 135 115 92Z"/>
+   <path d="M346 8L337 41Q317 32 292 32Q280 32 280 39Q280 45 303 50Q348 59 348 90Q348 135 288 135Q255 135 232 125L241 91Q265 102 290 102Q305 102 305 94Q305 88 283 83Q238 74 238 43Q238 -3 297 -3Q327 -3 346 8Z"/>
+   <path d="M357 0H399V48H430V0H472V132H430V84H399V132H357Z"/>
+  </g>
+  <g id="both"><use xlink:href="#rift"/><use xlink:href="#rush"/></g>
+  <path id="gleam" d="M0 -22L4 -5L19 0L4 4L0 22L-4 4L-19 0L-4 -5Z" fill="white"/>
+ </defs>
+ <g transform="translate(58 45) rotate(-5) skewX(-9)" stroke-linejoin="round">
+  <g fill="#101d3f" stroke="#101d3f" stroke-width="23">
+   <path stroke-width="6" d="M-26 39L84 48L57 67Z M-3 79L81 77L60 99Z M-27 244L61 222L17 254Z M432 103L499 88L439 124Z"/>
+   <use xlink:href="#both" y="17" x="-5"/><use xlink:href="#both" y="8" x="-2"/><use xlink:href="#both"/>
+  </g>
+  <g stroke="#101d3f" stroke-width="7">
+   <use xlink:href="#rift" fill="#2164ae" y="11" x="-3"/>
+   <use xlink:href="#rush" fill="#bd4210" y="12" x="-3"/>
+  </g>
+  <use xlink:href="#rift" y="5" fill="#5793d0"/>
+  <use xlink:href="#rift" fill="url(#ice)"/>
+  <use xlink:href="#rush" y="5" fill="#f05a09"/>
+  <use xlink:href="#rush" fill="url(#sun)"/>
+  <path fill="#fff7a8" d="M8 185V145H74L16 152ZM123 175V145H164L129 151ZM365 173V145H406L371 151ZM438 173V145H480L444 151Z"/>
+  <path fill="#18e6ff" d="M-6 46L43 50L45 59ZM446 105L484 95L449 115Z"/>
+  <use xlink:href="#gleam" x="83" y="0"/><use xlink:href="#gleam" x="465" y="146"/>
+  <use xlink:href="#gleam" transform="translate(195 274) scale(.65)"/>
+ </g>
+</svg>
